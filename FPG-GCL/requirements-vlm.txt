@@ -1,0 +1,4 @@
+-r requirements.txt
+accelerate>=0.26
+bitsandbytes>=0.45
+qwen-vl-utils==0.0.8

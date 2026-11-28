@@ -1,0 +1,204 @@
+{
+  "dataset.py": {},
+  "model_fpg_gcl.py": {},
+  "text_generation.py": {
+    "DATASET_ROOT": "./Dataset_v2/Kaggle",
+    "SPLITS": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "OUTPUT_DIR": "./Dataset_v2/Kaggle_multimodal_pairs_en",
+    "MODEL_ID": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "BATCH_CHECKPOINT_STEP": 50,
+    "STRUCTURED_PROMPT_EN": "You are an expert in plant pathology and agricultural computer vision. Examine this wheat leaf image carefully and provide a rigorous, concise morphological description of the disease manifestations (strictly 60-100 words in total).\nYour description must systematically cover:\n1. Lesion Density: The spatial density, coverage fraction, and whether lesions are discrete or coalesced.\n2. Color Transition: The gradient from lesion center to margins (e.g., bright yellow to brownish necrosis with chlorotic halos).\n3. Vein Pattern: Whether lesions run strictly parallel to the longitudinal leaf veins forming stripe-like streaks or breach the veins.\n4. Micro-pustule Features: Evidence of uredinia pustules, raised powdery textures, epidermal rupture, or sporulation.\n\nOutput ONLY the continuous factual description paragraph. Do NOT add greetings, bullet numbering, or introductory labels."
+  },
+  "train_full_fpg_gcl_fixed.py": {
+    "BATCH_SIZE": 32,
+    "LR": 0.0002,
+    "WEIGHT_DECAY": 0.001,
+    "EPOCHS": 100,
+    "SEED": 42,
+    "IMAGE_ROOT": "./Dataset_v2/Kaggle",
+    "JSONL_DIR": "./Dataset_v2/Kaggle_multimodal_pairs_en",
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "OUTPUT_DIR": "./ablation_results_aligned",
+    "LABEL_MAP_PATH": "label_map.json"
+  },
+  "run_ablation_study.py": {
+    "BATCH_SIZE": 32,
+    "LR": 0.0002,
+    "WEIGHT_DECAY": 0.001,
+    "EPOCHS": 100,
+    "SEED": 42,
+    "IMAGE_ROOT": "./Dataset_v2/Kaggle",
+    "JSONL_DIR": "./Dataset_v2/Kaggle_multimodal_pairs_en",
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "OUTPUT_DIR": "./ablation_results_aligned"
+  },
+  "evaluate_internal_test.py": {
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "LABEL_MAP_PATH": "label_map.json",
+    "IMAGE_ROOT": "./Dataset_v2/Kaggle",
+    "KAGGLE_TEST_JSONL": "./Dataset_v2/Kaggle_multimodal_pairs_en/test_pairs.jsonl",
+    "OUTPUT_DIR": "./evaluation_v2_results",
+    "BATCH_SIZE": 64,
+    "EXTERNAL_DATASETS": {
+      "WFD2020": "./Dataset_v2/WFD2020",
+      "MSWDD2022": "./Dataset_v2/MSWDD2022",
+      "Bangladesh": "./Dataset_v2/Bangladesh"
+    },
+    "CHECKPOINTS": {
+      "Baseline (CLIP Linear)": [
+        "baseline",
+        "./ablation_results_aligned/best_baseline.pth"
+      ],
+      "w/o Fuzzy Gating": [
+        "no_fuzzy",
+        "./ablation_results_aligned/best_no_fuzzy.pth"
+      ],
+      "w/o Graph Reasoning": [
+        "no_graph",
+        "./ablation_results_aligned/best_no_graph.pth"
+      ],
+      "Full FPG-GCL (Ours)": [
+        "full",
+        "./ablation_results_aligned/best_full.pth"
+      ]
+    }
+  },
+  "adapt_external_fewshot.py": {
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "LABEL_MAP_PATH": "label_map.json",
+    "OUTPUT_DIR": "./external_adaptation_results",
+    "K_SHOT": 5,
+    "ADAPT_EPOCHS": 40,
+    "ADAPT_LR": 0.0005,
+    "SEED": 42,
+    "EXTERNAL_DATASETS": {
+      "WFD2020": "./Dataset_v2/WFD2020",
+      "MSWDD2022": "./Dataset_v2/MSWDD2022",
+      "Bangladesh": "./Dataset_v2/Bangladesh"
+    },
+    "CHECKPOINTS": {
+      "Baseline (CLIP Linear)": [
+        "baseline",
+        "./ablation_results_aligned/best_baseline.pth"
+      ],
+      "w/o Fuzzy Gating": [
+        "no_fuzzy",
+        "./ablation_results_aligned/best_no_fuzzy.pth"
+      ],
+      "w/o Graph Reasoning": [
+        "no_graph",
+        "./ablation_results_aligned/best_no_graph.pth"
+      ],
+      "Full FPG-GCL (Ours)": [
+        "full",
+        "./ablation_results_aligned/best_full.pth"
+      ]
+    }
+  },
+  "train_eval_wfd2020_top2_unfreeze.py": {
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "LABEL_MAP_PATH": "label_map.json",
+    "WFD_DIR": "./Dataset_v2/WFD2020",
+    "OUTPUT_DIR": "./evaluation_v2_results",
+    "CACHE_PATH": "./evaluation_v2_results/wfd2020_layer10_hidden_cache.pt",
+    "TRAIN_RATIO": 0.8,
+    "EPOCHS": 45,
+    "BATCH_SIZE": 32,
+    "BACKBONE_LR": 0.0001,
+    "HEAD_LR": 0.0005,
+    "WEIGHT_DECAY": 0.01,
+    "SEED": 42,
+    "CHECKPOINTS": {
+      "Baseline (CLIP Linear)": [
+        "baseline",
+        "./ablation_results_aligned/best_baseline.pth"
+      ],
+      "w/o Fuzzy Gating": [
+        "no_fuzzy",
+        "./ablation_results_aligned/best_no_fuzzy.pth"
+      ],
+      "w/o Graph Reasoning": [
+        "no_graph",
+        "./ablation_results_aligned/best_no_graph.pth"
+      ],
+      "Full FPG-GCL (Ours)": [
+        "full",
+        "./ablation_results_aligned/best_full.pth"
+      ]
+    }
+  },
+  "train_wfd2020_data_scaling.py": {
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "LABEL_MAP_PATH": "label_map.json",
+    "WFD_DIR": "./Dataset_v2/WFD2020",
+    "OUTPUT_DIR": "./evaluation_v2_results",
+    "CACHE_PATH": "./evaluation_v2_results/wfd2020_layer10_hidden_cache.pt",
+    "TRAIN_RATIOS": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "EPOCHS": 40,
+    "BATCH_SIZE": 32,
+    "BACKBONE_LR": 0.0001,
+    "HEAD_LR": 0.0005,
+    "WEIGHT_DECAY": 0.01,
+    "SEED": 42,
+    "CHECKPOINTS": {
+      "Baseline (CLIP Linear)": [
+        "baseline",
+        "./ablation_results_aligned/best_baseline.pth"
+      ],
+      "w/o Fuzzy Gating": [
+        "no_fuzzy",
+        "./ablation_results_aligned/best_no_fuzzy.pth"
+      ],
+      "w/o Graph Reasoning": [
+        "no_graph",
+        "./ablation_results_aligned/best_no_graph.pth"
+      ],
+      "Full FPG-GCL (Ours)": [
+        "full",
+        "./ablation_results_aligned/best_full.pth"
+      ]
+    }
+  },
+  "run_frozen_baselines.py": {
+    "SEED": 42,
+    "BATCH_SIZE": 64,
+    "EPOCHS": 100,
+    "LR": 0.001,
+    "WEIGHT_DECAY": 0.0001,
+    "IMAGE_ROOT": "./Dataset_v2/Kaggle",
+    "JSONL_DIR": "./Dataset_v2/Kaggle_multimodal_pairs_en",
+    "LABEL_MAP_PATH": "label_map.json",
+    "CLIP_ID": "openai/clip-vit-base-patch32",
+    "OUR_BEST_CKPT": "./ablation_results_aligned/best_full.pth",
+    "OUTPUT_DIR": "./evaluation_v2_results/frozen_baselines_11models",
+    "EXTERNAL_DATASETS": {
+      "MSWDD2022": "./Dataset_v2/MSWDD2022",
+      "Bangladesh": "./Dataset_v2/Bangladesh"
+    },
+    "TIMM_MODELS": {
+      "ResNet-50": "resnet50",
+      "ResNet-101": "resnet101",
+      "DenseNet-121": "densenet121",
+      "EfficientNet-B0": "efficientnet_b0",
+      "EfficientNetV2-S": "tf_efficientnetv2_s",
+      "ConvNeXt-Tiny": "convnext_tiny",
+      "MobileNetV3-Large": "mobilenetv3_large_100",
+      "ViT-Base/16": "vit_base_patch16_224",
+      "Swin-Tiny": "swin_tiny_patch4_window7_224",
+      "DeiT-Small/16": "deit_small_patch16_224"
+    }
+  }
+}

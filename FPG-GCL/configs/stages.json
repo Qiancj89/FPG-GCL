@@ -1,0 +1,45 @@
+{
+  "configuration_role": "Execution dependency index. Scientific hyperparameters remain in the unchanged src files.",
+  "stages": [
+    {
+      "order": 2, "id": "describe", "script": "src/text_generation.py", "training": false,
+      "requires": ["Dataset_v2/Kaggle/train", "Dataset_v2/Kaggle/valid", "Dataset_v2/Kaggle/test"],
+      "produces": ["Dataset_v2/Kaggle_multimodal_pairs_en/train_pairs.jsonl", "Dataset_v2/Kaggle_multimodal_pairs_en/valid_pairs.jsonl", "Dataset_v2/Kaggle_multimodal_pairs_en/test_pairs.jsonl"]
+    },
+    {
+      "order": 3, "id": "train_full", "script": "src/train_full_fpg_gcl_fixed.py", "training": true,
+      "requires": ["Dataset_v2/Kaggle", "Dataset_v2/Kaggle_multimodal_pairs_en/train_pairs.jsonl", "Dataset_v2/Kaggle_multimodal_pairs_en/valid_pairs.jsonl"],
+      "produces": ["ablation_results_aligned/best_full.pth", "label_map.json"]
+    },
+    {
+      "order": 4, "id": "train_ablation", "script": "src/run_ablation_study.py", "training": true,
+      "requires": ["Dataset_v2/Kaggle", "Dataset_v2/Kaggle_multimodal_pairs_en/train_pairs.jsonl", "Dataset_v2/Kaggle_multimodal_pairs_en/valid_pairs.jsonl"],
+      "produces": ["ablation_results_aligned/best_baseline.pth", "ablation_results_aligned/best_no_fuzzy.pth", "ablation_results_aligned/best_no_graph.pth", "ablation_results_aligned/ablation_validation_accs.json"]
+    },
+    {
+      "order": 5, "id": "evaluate", "script": "src/evaluate_internal_test.py", "training": false,
+      "requires": ["label_map.json", "Dataset_v2/Kaggle_multimodal_pairs_en/test_pairs.jsonl", "Dataset_v2/Kaggle/test", "Dataset_v2/WFD2020", "Dataset_v2/MSWDD2022", "Dataset_v2/Bangladesh", "ablation_results_aligned/best_baseline.pth", "ablation_results_aligned/best_no_fuzzy.pth", "ablation_results_aligned/best_no_graph.pth", "ablation_results_aligned/best_full.pth"],
+      "produces": ["evaluation_v2_results/internal_and_zeroshot_summary.json", "evaluation_v2_results/kaggle_full_classification_report.txt"]
+    },
+    {
+      "order": 6, "id": "frozen_baselines", "script": "src/run_frozen_baselines.py", "training": true,
+      "requires": ["label_map.json", "Dataset_v2/Kaggle", "Dataset_v2/Kaggle_multimodal_pairs_en/train_pairs.jsonl", "Dataset_v2/Kaggle_multimodal_pairs_en/valid_pairs.jsonl", "Dataset_v2/Kaggle_multimodal_pairs_en/test_pairs.jsonl", "Dataset_v2/MSWDD2022", "Dataset_v2/Bangladesh", "ablation_results_aligned/best_full.pth"],
+      "produces": ["evaluation_v2_results/frozen_baselines_11models/frozen_11models_benchmark_summary.json"]
+    },
+    {
+      "order": 7, "id": "fewshot", "script": "src/adapt_external_fewshot.py", "training": true,
+      "requires": ["label_map.json", "Dataset_v2/WFD2020", "Dataset_v2/MSWDD2022", "Dataset_v2/Bangladesh", "ablation_results_aligned/best_baseline.pth", "ablation_results_aligned/best_no_fuzzy.pth", "ablation_results_aligned/best_no_graph.pth", "ablation_results_aligned/best_full.pth"],
+      "produces": ["external_adaptation_results/external_5shot_adaptation_summary.json"]
+    },
+    {
+      "order": 8, "id": "wfd45", "script": "src/train_eval_wfd2020_top2_unfreeze.py", "training": true,
+      "requires": ["label_map.json", "Dataset_v2/WFD2020", "ablation_results_aligned/best_baseline.pth", "ablation_results_aligned/best_no_fuzzy.pth", "ablation_results_aligned/best_no_graph.pth", "ablation_results_aligned/best_full.pth"],
+      "produces": ["evaluation_v2_results/wfd2020_top2_unfrozen_summary.json", "evaluation_v2_results/wfd2020_top2_unfrozen_full_report.txt"]
+    },
+    {
+      "order": 9, "id": "wfd_scaling", "script": "src/train_wfd2020_data_scaling.py", "training": true,
+      "requires": ["label_map.json", "Dataset_v2/WFD2020", "ablation_results_aligned/best_baseline.pth", "ablation_results_aligned/best_no_fuzzy.pth", "ablation_results_aligned/best_no_graph.pth", "ablation_results_aligned/best_full.pth"],
+      "produces": ["evaluation_v2_results/wfd2020_data_scaling_summary.json"]
+    }
+  ]
+}

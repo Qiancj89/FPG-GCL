@@ -1,0 +1,17 @@
+{
+  "aphid": 0,
+  "black rust": 1,
+  "blast": 2,
+  "brown rust": 3,
+  "common root rot": 4,
+  "fusarium head blight": 5,
+  "healthy": 6,
+  "leaf blight": 7,
+  "mildew": 8,
+  "mite": 9,
+  "septoria": 10,
+  "smut": 11,
+  "stem fly": 12,
+  "tan spot": 13,
+  "yellow rust": 14
+}

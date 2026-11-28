@@ -1,0 +1,87 @@
+{
+  "core_files": [
+    {
+      "original_name": "dataset.py",
+      "release_path": "src/dataset.py",
+      "sha256": "dc54e9c96e2b7fffab8780c8e946e257f19024fbfbbb67db90066c11a37598ed",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "model_fpg_gcl.py",
+      "release_path": "src/model_fpg_gcl.py",
+      "sha256": "91e9bcd3a9fe1c22d34f48a4aa44c1bdfc058a68b6573c8e671047b9be1f6710",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "text_generation.py",
+      "release_path": "src/text_generation.py",
+      "sha256": "cadbd17cad1d0088533c541a54ff4445b3e32d421cce8128c6210762638cb35a",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "train_full_fpg_gcl_fixed.py",
+      "release_path": "src/train_full_fpg_gcl_fixed.py",
+      "sha256": "5052bf5de63f004b14b4146a91910dfe4ccef337ea50f2e223ab0602de207869",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "run_ablation_study.py",
+      "release_path": "src/run_ablation_study.py",
+      "sha256": "83ea0b6028b7e13e7ab1aacd0aee20e6375fc6683d7447fb18e829ed0f5dbb24",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "evaluate_internal_test.py",
+      "release_path": "src/evaluate_internal_test.py",
+      "sha256": "c116780c9f04ce57b402783e1fd02d9b280e6db58ce0a64609cf8f14516f0ca9",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "adapt_external_fewshot.py",
+      "release_path": "src/adapt_external_fewshot.py",
+      "sha256": "b0907b1f75148675a48432c636f792bceefcf0270e89eb8891e957a9066506fd",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "train_eval_wfd2020_top2_unfreeze.py",
+      "release_path": "src/train_eval_wfd2020_top2_unfreeze.py",
+      "sha256": "c6edb22d1275bc7d0bd43808c5974e94fb51072cbe730e63f77d53e8bc1de2f0",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "train_wfd2020_data_scaling.py",
+      "release_path": "src/train_wfd2020_data_scaling.py",
+      "sha256": "7aed3b1f41fd7617cec6d4830e3b0898f79a1e8cbb83a6957e41915a7321c478",
+      "modification": "none; byte-identical copy"
+    },
+    {
+      "original_name": "run_frozen_baselines.py",
+      "release_path": "src/run_frozen_baselines.py",
+      "sha256": "35ff5075f4952d6af7a40bfa3762c7426e209bb156ce03a9a4b8385ba079d346",
+      "modification": "none; byte-identical copy"
+    }
+  ],
+  "descriptions": {
+    "train": {
+      "rows": 7697,
+      "original_sha256": "517866943e63c9d7046bf8173010604a7becacef9b8c5b9878e03de36901a861",
+      "portable_sha256": "4b01ca7c0b7b5449e29e4a2c9f02478cc2bf87c32529f357e8259abe626b1198",
+      "description_text_changed": false
+    },
+    "valid": {
+      "rows": 1549,
+      "original_sha256": "adb814ff7bfc68fb0e877b76e09349b91dc791041cc018b83c7b8075cb29a5a0",
+      "portable_sha256": "e80464b08b8e7b19973c351a3b898d01d1d2899d7a0da17be94f76be401f1d9d",
+      "description_text_changed": false
+    },
+    "test": {
+      "rows": 1518,
+      "original_sha256": "692790e1613db450bb8e14d97f017aa8de3d1ebd74b445d59b31828d703d2d39",
+      "portable_sha256": "37d8ee7fed29c7215a0f7fa744d3bd1d850d854e689a373995f34b519fa4a8d0",
+      "description_text_changed": false
+    }
+  },
+  "original_image_index_sha256": "0cffb6b6e886cbae7359c9c1828ecfc6c16d4df45bf17af09d5e65a4c38938c3",
+  "portable_image_index_sha256": "d0d121d7c3f5d9a7c2e13de2097a467d129348fa6c0296278662dc440ac37a0b",
+  "historical_preparation_script_available": false
+}

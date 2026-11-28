@@ -1,0 +1,13 @@
+{
+  "role": "Documentation of the experimental implementation, not a runtime override file",
+  "task": "15-class wheat stress image classification, not lesion segmentation",
+  "source": {"train": 7697, "valid": 1549, "test": 1518, "classes": 15},
+  "external": {"WFD2020": {"images": 718, "classes": 5}, "MSWDD2022": {"images": 795, "classes": 3}, "Bangladesh": {"images": 699, "classes": 3}},
+  "models": {"clip": "openai/clip-vit-base-patch32", "description_generator": "Qwen/Qwen2.5-VL-7B-Instruct", "projection_dim": 256, "prototypes": 30},
+  "source_training": {"seed": 42, "epochs": 100, "batch_size": 32, "learning_rate": 0.0002, "weight_decay": 0.001, "selection": "highest source validation accuracy"},
+  "contrastive_objective": {"reverse_target": "transpose of forward row-normalized affinity; no reverse row normalization", "soft_targets_differentiable": true, "design": "retained unchanged by author decision"},
+  "fewshot": {"seed": 42, "k_per_class": 5, "epochs": 40, "learning_rate": 0.0005, "selection": "final adapted epoch", "projection_weights_frozen": true, "projection_batchnorm_statistics_update_in_train_mode": true},
+  "frozen_baselines": {"seed": 42, "epochs": 100, "batch_size": 64, "learning_rate": 0.001, "weight_decay": 0.0001, "comparators": 11, "plus_full_model": 1},
+  "wfd45": {"seed": 42, "training_images": 574, "monitored_images": 144, "epochs": 45, "baseline_trainable_vit_blocks": 1, "other_trainable_vit_blocks": 2, "selection": "highest monitored-partition macro F1 from epoch 15", "status": "exploratory; not independent test performance"},
+  "wfd_scaling": {"seed": 42, "candidate_pool": 574, "monitored_images": 144, "epochs": 40, "pool_fractions": [0.01, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0], "training_images": [5, 28, 57, 114, 229, 344, 459, 574], "smallest_subset_missing_classes": ["mildew", "septoria"], "selection": "highest monitored-partition macro F1 from epoch 15", "balanced_accuracy": "final epoch, unlike selected accuracy/F1"}
+}

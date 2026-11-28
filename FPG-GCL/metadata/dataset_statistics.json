@@ -1,0 +1,374 @@
+{
+  "total_images": 12976,
+  "partitions": [
+    {
+      "dataset": "Bangladesh",
+      "split": "external",
+      "images": 699
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "images": 1518
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "images": 7697
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "images": 1549
+    },
+    {
+      "dataset": "MSWDD2022",
+      "split": "external",
+      "images": 795
+    },
+    {
+      "dataset": "WFD2020",
+      "split": "external",
+      "images": 718
+    }
+  ],
+  "class_counts": [
+    {
+      "dataset": "Bangladesh",
+      "split": "external",
+      "category": "blast",
+      "images": 195
+    },
+    {
+      "dataset": "Bangladesh",
+      "split": "external",
+      "category": "healthy",
+      "images": 246
+    },
+    {
+      "dataset": "Bangladesh",
+      "split": "external",
+      "category": "leaf blight",
+      "images": 258
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "aphid",
+      "images": 115
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "black rust",
+      "images": 42
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "blast",
+      "images": 89
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "brown rust",
+      "images": 161
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "common root rot",
+      "images": 82
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "fusarium head blight",
+      "images": 92
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "healthy",
+      "images": 152
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "leaf blight",
+      "images": 85
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "mildew",
+      "images": 164
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "mite",
+      "images": 108
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "septoria",
+      "images": 49
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "smut",
+      "images": 64
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "stem fly",
+      "images": 18
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "tan spot",
+      "images": 99
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "test",
+      "category": "yellow rust",
+      "images": 198
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "aphid",
+      "images": 615
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "black rust",
+      "images": 233
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "blast",
+      "images": 408
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "brown rust",
+      "images": 783
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "common root rot",
+      "images": 412
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "fusarium head blight",
+      "images": 461
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "healthy",
+      "images": 738
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "leaf blight",
+      "images": 440
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "mildew",
+      "images": 811
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "mite",
+      "images": 550
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "septoria",
+      "images": 258
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "smut",
+      "images": 383
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "stem fly",
+      "images": 130
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "tan spot",
+      "images": 510
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "train",
+      "category": "yellow rust",
+      "images": 965
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "aphid",
+      "images": 140
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "black rust",
+      "images": 54
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "blast",
+      "images": 83
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "brown rust",
+      "images": 156
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "common root rot",
+      "images": 86
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "fusarium head blight",
+      "images": 92
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "healthy",
+      "images": 146
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "leaf blight",
+      "images": 90
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "mildew",
+      "images": 156
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "mite",
+      "images": 113
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "septoria",
+      "images": 42
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "smut",
+      "images": 78
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "stem fly",
+      "images": 24
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "tan spot",
+      "images": 101
+    },
+    {
+      "dataset": "Kaggle",
+      "split": "valid",
+      "category": "yellow rust",
+      "images": 188
+    },
+    {
+      "dataset": "MSWDD2022",
+      "split": "external",
+      "category": "fusarium head blight",
+      "images": 331
+    },
+    {
+      "dataset": "MSWDD2022",
+      "split": "external",
+      "category": "mildew",
+      "images": 316
+    },
+    {
+      "dataset": "MSWDD2022",
+      "split": "external",
+      "category": "yellow rust",
+      "images": 148
+    },
+    {
+      "dataset": "WFD2020",
+      "split": "external",
+      "category": "brown rust",
+      "images": 262
+    },
+    {
+      "dataset": "WFD2020",
+      "split": "external",
+      "category": "healthy",
+      "images": 57
+    },
+    {
+      "dataset": "WFD2020",
+      "split": "external",
+      "category": "mildew",
+      "images": 49
+    },
+    {
+      "dataset": "WFD2020",
+      "split": "external",
+      "category": "septoria",
+      "images": 45
+    },
+    {
+      "dataset": "WFD2020",
+      "split": "external",
+      "category": "yellow rust",
+      "images": 305
+    }
+  ],
+  "note": "Retained-image inventory only. It is not an exclusion log or a plant/site metadata table."
+}
